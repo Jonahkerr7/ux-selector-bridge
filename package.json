@@ -1,0 +1,19 @@
+{
+  "name": "ux-selector-bridge",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "demo-app"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "build:shared": "npm run build -w packages/shared",
+    "build:bridge": "npm run build -w packages/bridge-server",
+    "build:chrome": "npm run build -w packages/chrome-extension",
+    "build:vscode": "npm run build -w packages/vscode-extension",
+    "build:mcp": "npm run build -w packages/mcp-server",
+    "dev:bridge": "npm run dev -w packages/bridge-server",
+    "dev:mcp": "npm run dev -w packages/mcp-server",
+    "dev:demo": "npm run dev -w demo-app"
+  }
+}

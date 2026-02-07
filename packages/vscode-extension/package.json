@@ -1,0 +1,60 @@
+{
+  "name": "ux-selector-bridge",
+  "displayName": "UX Selector Bridge",
+  "description": "Receive element selections from Chrome and map to source code",
+  "version": "0.1.0",
+  "publisher": "ux-bridge",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "uxBridge.connect",
+        "title": "UX Bridge: Connect to Bridge Server"
+      },
+      {
+        "command": "uxBridge.disconnect",
+        "title": "UX Bridge: Disconnect"
+      },
+      {
+        "command": "uxBridge.showPanel",
+        "title": "UX Bridge: Show Selection Panel"
+      },
+      {
+        "command": "uxBridge.copyClaudePrompt",
+        "title": "UX Bridge: Copy Claude Prompt"
+      },
+      {
+        "command": "uxBridge.focusSelection",
+        "title": "UX Bridge: Focus Last Selection in Source"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "uxBridge",
+          "title": "UX Bridge",
+          "icon": "media/icon.svg"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "watch": "npm run build -- --watch",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.5.10",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@ux-bridge/chrome-extension",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Chrome extension uses plain JS — no build needed'"
+  }
+}
